@@ -72,10 +72,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 let args = Array(CommandLine.arguments.dropFirst())
-let app = NSApplication.shared
 if args.first == "--dump" {
     args.dropFirst().forEach(dump)
-} else if args.first == "--snapshot", args.count >= 3 {
+    exit(0) // NSApplication은 화면 서버에 연결하므로 그 전에 끝낸다 (SSH·샌드박스에서도 동작)
+}
+let app = NSApplication.shared
+if args.first == "--snapshot", args.count >= 3 {
     app.setActivationPolicy(.prohibited)
     try snapshot(Array(args.dropFirst()))
 } else {
